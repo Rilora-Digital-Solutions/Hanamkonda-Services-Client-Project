@@ -25,7 +25,15 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://127.0.0.1:5173,http
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    let isVercelOrigin = false;
+    try {
+      const originUrl = new URL(origin || "");
+      isVercelOrigin = originUrl.protocol === "https:" && originUrl.hostname.endsWith(".vercel.app");
+    } catch {
+      isVercelOrigin = false;
+    }
+
+    if (!origin || allowedOrigins.includes(origin) || isVercelOrigin) {
       callback(null, true);
       return;
     }

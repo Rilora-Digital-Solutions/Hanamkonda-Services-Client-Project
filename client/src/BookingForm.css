@@ -1,0 +1,345 @@
+.booking-section {
+  padding: 88px 8%;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.booking-container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.booking-heading {
+  max-width: 620px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.booking-tag {
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.booking-heading h2 {
+  margin: 12px 0;
+  color: #0f172a;
+  font-size: clamp(29px, 4vw, 38px);
+  line-height: 1.2;
+}
+
+.booking-heading p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+}
+
+.form-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-group label span {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.13);
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.pin-feedback {
+  min-height: 18px;
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.pin-feedback--loading {
+  color: #475569;
+}
+
+.pin-feedback--approved {
+  color: #15803d;
+}
+
+.pin-feedback--unsupported,
+.pin-feedback--error {
+  color: #b91c1c;
+}
+
+.pin-retry {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #166534;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pin-retry:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 3px;
+}
+
+.detected-location {
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.detected-location--approved {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.detected-location--unsupported,
+.detected-location--error {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.detected-location h3 {
+  margin: 0 0 10px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.detected-location dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.detected-location dl div {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr);
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.detected-location dt {
+  color: #475569;
+  font-weight: 700;
+}
+
+.detected-location dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #334155;
+}
+
+.coverage-note {
+  margin: 12px 0 0;
+  color: #854d0e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.booking-submit {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.booking-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #15803d;
+}
+
+.booking-submit:focus-visible {
+  outline: 3px solid rgba(22, 163, 74, 0.35);
+  outline-offset: 3px;
+}
+
+.booking-submit:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.booking-notice {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .booking-section {
+    padding: 60px 5%;
+  }
+
+  .booking-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .full-width,
+  .booking-submit,
+  .booking-notice {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-section {
+    padding: 48px 5%;
+  }
+
+  .booking-container {
+    width: 100%;
+  }
+
+  .booking-heading {
+    margin-bottom: 28px;
+  }
+
+  .booking-heading h2 {
+    font-size: 30px;
+  }
+
+  .booking-heading p {
+    font-size: 14px;
+  }
+
+  .booking-form {
+    width: 100%;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .booking-section {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .booking-form {
+    padding: 20px 16px;
+  }
+}
+
+:root[data-theme="dark"] .booking-section {
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+}
+
+:root[data-theme="dark"] .booking-heading h2,
+:root[data-theme="dark"] .form-group label { color: #f8fafc; }
+:root[data-theme="dark"] .booking-heading p { color: #cbd5e1; }
+
+:root[data-theme="dark"] .booking-form {
+  border-color: #334155;
+  background: #1e293b;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="dark"] .form-group input,
+:root[data-theme="dark"] .form-group select,
+:root[data-theme="dark"] .form-group textarea {
+  border-color: #475569;
+  background: #111827;
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .detected-location {
+  border-color: #475569;
+  background: #111827;
+}
+
+:root[data-theme="dark"] .detected-location h3,
+:root[data-theme="dark"] .detected-location dd { color: #f8fafc; }
+:root[data-theme="dark"] .detected-location dt { color: #cbd5e1; }

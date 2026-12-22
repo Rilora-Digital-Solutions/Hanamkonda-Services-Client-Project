@@ -1,0 +1,140 @@
+.footer {
+  padding: 48px 7% 22px;
+  background: #0f2d52;
+  color: white;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+}
+
+.footer-brand {
+  max-width: 520px;
+  text-align: left;
+}
+
+.footer h2 {
+  margin: 0 0 10px;
+  color: white;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.footer p {
+  margin: 7px 0;
+  color: #cbd5e1;
+}
+
+.footer-tagline {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.footer-area {
+  font-size: 14px;
+}
+
+.footer-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px 22px;
+  max-width: 430px;
+}
+
+.footer-quicklinks a {
+  color: #dbeafe;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.footer-quicklinks a:hover,
+.footer-quicklinks a:focus-visible {
+  color: #86efac;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(203, 213, 225, 0.18);
+  padding-top: 18px;
+  text-align: left;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.footer-bottom strong {
+  color: #86efac;
+  font-weight: 700;
+}
+
+.admin-login-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(203, 213, 225, 0.42);
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.admin-login-link:hover,
+.admin-login-link:focus-visible {
+  border-color: #86efac;
+  background: #16a34a;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .footer {
+    padding: 38px 6% 20px;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-main {
+    gap: 24px;
+  }
+
+  .footer-brand {
+    text-align: left;
+  }
+
+  .footer-quicklinks {
+    justify-content: flex-start;
+  }
+
+  .footer-bottom {
+    gap: 8px;
+  }
+
+  .admin-login-link {
+    width: 100%;
+  }
+}

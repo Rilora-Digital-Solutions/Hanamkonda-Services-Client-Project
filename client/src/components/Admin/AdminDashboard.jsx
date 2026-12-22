@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { apiFetch } from "../../utils/api";
 import "./AdminDashboard.css";
 
 const tabs = ["Dashboard", "Customer Bookings", "Manage Services", "Admin Profile"];
@@ -15,14 +16,11 @@ function Login({ onLogin }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/admin/login", {
+      const result = await apiFetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({ username, password }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Login failed.");
       onLogin(result.admin);
     } catch (loginError) {
       setError(loginError.message);
@@ -88,9 +86,7 @@ function Bookings() {
     if (search) params.set("search", search);
     if (status) params.set("status", status);
     try {
-      const response = await fetch(`/api/admin/bookings?${params}`, { credentials: "include" });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to load bookings.");
+      const result = await apiFetch(`/api/admin/bookings?${params}`);
       setBookings(result.bookings);
     } catch (loadError) {
       setError(loadError.message);
@@ -103,19 +99,18 @@ function Bookings() {
   useEffect(() => { queueMicrotask(load); }, []);
 
   const update = async (booking, changes) => {
-    const response = await fetch(`/api/admin/bookings/${booking._id}`, {
+    await apiFetch(`/api/admin/bookings/${booking._id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      credentials: "include",
       body: JSON.stringify(changes),
     });
-    if (response.ok) load();
+    load();
   };
 
   const remove = async (booking) => {
     if (!window.confirm(`Delete booking ${booking.bookingId}?`)) return;
-    const response = await fetch(`/api/admin/bookings/${booking._id}`, { method: "DELETE", credentials: "include" });
-    if (response.ok) load();
+    await apiFetch(`/api/admin/bookings/${booking._id}`, { method: "DELETE" });
+    load();
   };
 
   return (
@@ -173,9 +168,7 @@ function ServicesAdmin() {
   const load = async () => {
     setLoading(true);
     try {
-      const response = await fetch("/api/admin/services", { credentials: "include" });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to load services.");
+      const result = await apiFetch("/api/admin/services");
       setServices(result.services);
     } catch (loadError) {
       setError(loadError.message);
@@ -189,35 +182,32 @@ function ServicesAdmin() {
   const create = async (event) => {
     event.preventDefault();
     setError("");
-    const response = await fetch("/api/admin/services", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(form),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error || "Unable to add service.");
-      return;
+    try {
+      await apiFetch("/api/admin/services", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      setForm({ name: "", description: "", category: "General", displayOrder: 0, active: true, imageUrl: "", icon: "" });
+      load();
+    } catch (createError) {
+      setError(createError.message || "Unable to add service.");
     }
-    setForm({ name: "", description: "", category: "General", displayOrder: 0, active: true, imageUrl: "", icon: "" });
-    load();
   };
 
   const toggle = async (service) => {
-    const response = await fetch(`/api/admin/services/${service._id}/status`, {
+    await apiFetch(`/api/admin/services/${service._id}/status`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      credentials: "include",
       body: JSON.stringify({ active: !service.active }),
     });
-    if (response.ok) load();
+    load();
   };
 
   const remove = async (service) => {
     if (!window.confirm(`Delete service ${service.name}?`)) return;
-    const response = await fetch(`/api/admin/services/${service._id}`, { method: "DELETE", credentials: "include" });
-    if (response.ok) load();
+    await apiFetch(`/api/admin/services/${service._id}`, { method: "DELETE" });
+    load();
   };
 
   const startEdit = (service) => {
@@ -233,19 +223,17 @@ function ServicesAdmin() {
   const update = async (event) => {
     event.preventDefault();
     setError("");
-    const response = await fetch(`/api/admin/services/${editingId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(form),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error || "Unable to update service.");
-      return;
+    try {
+      await apiFetch(`/api/admin/services/${editingId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      cancelEdit();
+      load();
+    } catch (updateError) {
+      setError(updateError.message || "Unable to update service.");
     }
-    cancelEdit();
-    load();
   };
 
   return (
@@ -295,21 +283,19 @@ function Profile({ admin, onUpdated }) {
   const submit = async (event) => {
     event.preventDefault();
     setMessage("");
-    const response = await fetch("/api/admin/profile", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ name, currentPassword, newPassword }),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      setMessage(result.error || "Unable to update profile.");
-      return;
+    try {
+      const result = await apiFetch("/api/admin/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, currentPassword, newPassword }),
+      });
+      setCurrentPassword("");
+      setNewPassword("");
+      setMessage("Profile updated successfully.");
+      onUpdated(result.admin);
+    } catch (profileError) {
+      setMessage(profileError.message || "Unable to update profile.");
     }
-    setCurrentPassword("");
-    setNewPassword("");
-    setMessage("Profile updated successfully.");
-    onUpdated(result.admin);
   };
 
   return (
@@ -334,23 +320,21 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    fetch("/api/admin/me", { credentials: "include" })
-      .then(async (response) => {
-        const result = await response.json();
-        if (response.ok) setAdmin(result.admin);
-      })
+    apiFetch("/api/admin/me")
+      .then((result) => setAdmin(result.admin))
+      .catch(() => setAdmin(null))
       .finally(() => setChecking(false));
   }, []);
 
   useEffect(() => {
     if (!admin) return;
-    fetch("/api/admin/dashboard/stats", { credentials: "include" })
-      .then((response) => response.json())
-      .then((result) => setStats(result));
+    apiFetch("/api/admin/dashboard/stats")
+      .then((result) => setStats(result))
+      .catch(() => setStats(null));
   }, [admin]);
 
   const logout = async () => {
-    await fetch("/api/admin/logout", { method: "POST", credentials: "include" });
+    await apiFetch("/api/admin/logout", { method: "POST" }).catch(() => undefined);
     setAdmin(null);
   };
 

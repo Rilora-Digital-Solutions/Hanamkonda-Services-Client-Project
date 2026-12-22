@@ -75,7 +75,7 @@ export async function updateService(request, response, next) {
       }
     }
 
-    const service = await Service.findByIdAndUpdate(request.params.id, updates, { new: true, runValidators: true });
+    const service = await Service.findByIdAndUpdate(request.params.id, updates, { returnDocument: "after", runValidators: true });
     if (!service) {
       response.status(404).json({ error: "Service not found." });
       return;
@@ -93,7 +93,7 @@ export async function updateService(request, response, next) {
 export async function updateServiceStatus(request, response, next) {
   try {
     const active = request.body.active === true || request.body.active === "true";
-    const service = await Service.findByIdAndUpdate(request.params.id, { active }, { new: true, runValidators: true });
+    const service = await Service.findByIdAndUpdate(request.params.id, { active }, { returnDocument: "after", runValidators: true });
     if (!service) {
       response.status(404).json({ error: "Service not found." });
       return;

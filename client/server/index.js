@@ -17,8 +17,20 @@ const mongoUri = process.env.MONGODB_URI;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || "http://127.0.0.1:5173",
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+    callback(new Error("Origin is not allowed by CORS."));
+  },
   credentials: true,
 }));
 app.use(express.json({ limit: "1mb" }));
@@ -81,6 +93,10 @@ app.get("/api/pincode/:pincode", async (request, response) => {
   }
 });
 
+app.get("/api/health", (request, response) => {
+  response.json({ status: "ok", service: "Hanamkonda Tricity Services API" });
+});
+
 app.use("/api/admin", authRoutes);
 app.use("/api", bookingRoutes);
 app.use("/api", serviceRoutes);
@@ -92,7 +108,7 @@ async function start() {
   if (!mongoUri) throw new Error("MONGODB_URI is missing. Set it in the client/.env file.");
 
   await connectDatabase(mongoUri);
-  app.listen(port, "127.0.0.1", () => {
+  app.listen(port, "0.0.0.0", () => {
     console.log(`API server listening on http://127.0.0.1:${port}`);
   });
 }

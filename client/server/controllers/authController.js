@@ -12,7 +12,7 @@ function signSession(admin) {
 function cookieOptions() {
   return {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     secure: process.env.NODE_ENV === "production",
     maxAge: 8 * 60 * 60 * 1000,
   };
@@ -45,7 +45,11 @@ export async function me(request, response) {
 }
 
 export function logout(request, response) {
-  response.clearCookie("adminToken", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+  response.clearCookie("adminToken", {
+    httpOnly: true,
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
   response.json({ message: "Logged out successfully." });
 }
 

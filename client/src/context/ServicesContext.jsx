@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import ServicesContext from "./servicesContextInstance";
+import { apiFetch } from "../utils/api";
 
 export function ServicesProvider({ children }) {
   const [services, setServices] = useState([]);
@@ -10,9 +11,7 @@ export function ServicesProvider({ children }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/services", { credentials: "include" });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to load services.");
+      const result = await apiFetch("/api/services");
       setServices(Array.isArray(result.services) ? result.services : []);
     } catch (loadError) {
       setError(loadError.message || "Unable to load services.");

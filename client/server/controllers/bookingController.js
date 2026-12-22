@@ -130,7 +130,7 @@ export async function updateBooking(request, response, next) {
     if (request.body.status && bookingStatus.includes(request.body.status)) updates.status = request.body.status;
     if (typeof request.body.adminNotes === "string") updates.adminNotes = cleanText(request.body.adminNotes);
 
-    const booking = await Booking.findByIdAndUpdate(request.params.id, updates, { new: true, runValidators: true });
+    const booking = await Booking.findByIdAndUpdate(request.params.id, updates, { returnDocument: "after", runValidators: true });
     if (!booking) {
       response.status(404).json({ error: "Booking not found." });
       return;

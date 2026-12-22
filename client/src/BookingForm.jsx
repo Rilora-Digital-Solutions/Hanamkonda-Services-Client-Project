@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./BookingForm.css";
 import { approvedTricityPincodes } from "./data/approvedTricityPincodes";
 import { useServices } from "./hooks/useServices";
+import { apiFetch } from "./utils/api";
 
 const serviceAreas = ["Hanamkonda", "Kazipet", "Warangal"];
 
@@ -72,18 +73,14 @@ function BookingForm({ selectedService }) {
 
     const verifyPincode = async () => {
       try {
-        const response = await fetch(`/api/pincode/${pincode}`, { signal: controller.signal });
+        const result = await apiFetch(`/api/pincode/${pincode}`, { signal: controller.signal });
         if (controller.signal.aborted) return;
 
-        const result = await response.json();
-        if (controller.signal.aborted) return;
-        if (!response.ok || !Array.isArray(result?.postOffices) || result.postOffices.length === 0) {
+        if (!Array.isArray(result?.postOffices) || result.postOffices.length === 0) {
           setPinLookup({
             ...emptyPinLookup(pincode),
             status: "error",
-            message: response.status === 404
-              ? "Location could not be verified. Please check the PIN code and try again."
-              : result?.error || "Location could not be verified. Please try again.",
+            message: "Location could not be verified. Please check the PIN code and try again.",
           });
           return;
         }
@@ -108,7 +105,7 @@ function BookingForm({ selectedService }) {
             status: "error",
             message: timedOut
               ? "Location lookup took too long. Please try again."
-              : "Location could not be verified. Please try again.",
+              : error.message || "Location could not be verified. Please try again.",
           });
         }
       } finally {
@@ -243,7 +240,7 @@ function BookingForm({ selectedService }) {
     const idempotencyKey = `booking-${crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`}`;
 
     try {
-      const response = await fetch("/api/bookings", {
+      const result = await apiFetch("/api/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -251,18 +248,12 @@ function BookingForm({ selectedService }) {
         },
         body: JSON.stringify({ ...formData, service: serviceValue }),
       });
-      const result = await response.json();
-
-      if (!response.ok) {
-        setNotice(result.error || "Your booking could not be submitted. Please try again.");
-        return;
-      }
 
       setNotice(
         `Your booking request was submitted successfully. Booking ID: ${result.booking?.bookingId || "Confirmed"}`,
       );
-    } catch {
-      setNotice("We could not contact the booking server. Please check your connection and try again.");
+    } catch (error) {
+      setNotice(error.message || "We could not contact the booking server. Please check your connection and try again.");
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);

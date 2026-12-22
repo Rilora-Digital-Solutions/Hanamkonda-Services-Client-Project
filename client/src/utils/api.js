@@ -1,4 +1,6 @@
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+export const API_BASE_URL = import.meta.env.DEV
+  ? ""
+  : (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 export function apiUrl(path) {
   if (/^https?:\/\//i.test(path)) return path;
@@ -41,6 +43,14 @@ export async function apiFetch(path, options = {}) {
   }
 
   if (!response.ok) {
+    if (
+      response.status === 401
+      && path.startsWith("/api/admin/")
+      && !path.endsWith("/admin/login")
+    ) {
+      window.dispatchEvent(new CustomEvent("hanamkonda-admin-session-expired"));
+    }
+
     throw new Error(data?.error || data?.message || `Request failed (${response.status}).`);
   }
 

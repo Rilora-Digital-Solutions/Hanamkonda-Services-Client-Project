@@ -11,8 +11,8 @@ function Login({ onLogin }) {
   const [loading, setLoading] = useState(false);
 
   const submit = async (event) => {
-    event.preventEvent?.();
     event.preventDefault();
+    if (loading) return;
     setLoading(true);
     setError("");
     try {
@@ -332,6 +332,12 @@ export default function AdminDashboard() {
       .then((result) => setStats(result))
       .catch(() => setStats(null));
   }, [admin]);
+
+  useEffect(() => {
+    const handleSessionExpired = () => setAdmin(null);
+    window.addEventListener("hanamkonda-admin-session-expired", handleSessionExpired);
+    return () => window.removeEventListener("hanamkonda-admin-session-expired", handleSessionExpired);
+  }, []);
 
   const logout = async () => {
     await apiFetch("/api/admin/logout", { method: "POST" }).catch(() => undefined);
